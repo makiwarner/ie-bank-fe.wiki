@@ -187,8 +187,42 @@ Describe the purpose of each environments and the components they are made of.
 
 ### Release strategy
 
-<!-- TODO: Describe how you have designed your release strategy. Include a description of the elements you need in order to deploy your code and infrastructure to each of the environments you have defined.
--->
+1. Branching Strategy Overview
+
+The project follows a Git Feature Workflow, designed to ensure code stability, organization, and ease of development.
+This branching strategy includes three primary branches: main, dev, and feature branches.
+
+2. Main Branch (main)
+
+Purpose: The main branch is the stable branch that holds the final version of the code. It should only contain production-ready code.
+
+Protection Rules:
+No direct commits are allowed to main. All changes must be merged via pull requests from the dev branch.
+Deletions and force pushes to main are restricted to maintain code integrity.
+
+3. Development Branch (dev)
+
+Purpose: The dev branch is used for integrating new features and changes before they are merged into main. It acts as a testing ground for work that is near completion. Since this is a solo project, I will not require a pull request to push to the dev branch.
+
+Workflow:
+New features or bug fixes are first developed in feature branches.
+Once a feature is complete, it is merged into the dev branch.
+When all features for a release are stable, the dev branch is merged into main through a final pull request.
+
+4. Feature Branches (feature/*)
+
+Purpose: Each feature or task is developed in its own feature branch, created off of the dev branch. These branches are temporary and only exist until the feature is complete.
+
+Naming Convention: Feature branches follow the pattern feature/<feature-name>. For example: feature/update-database-schema.
+Merge Process:
+Once the feature is complete and tested, the feature branch is merged into dev.
+Feature branches are deleted after they are merged.
+
+5. Branch Protection Rules
+
+Main Branch: Protected from direct commits, deletions, and force pushes. ALL changes must go through pull requests from dev.
+Dev Branch: Not heavily protected, tested code is merged into it for further testing.
+Pull Requests: Required for merging only into the main branch to ensure proper version control and prevent errors in the codebase.
 
 ## Software Quality Assurance (SQA) requirements
 
