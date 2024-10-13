@@ -226,9 +226,43 @@ Pull Requests: Required for merging only into the main branch to ensure proper v
 
 ## Software Quality Assurance (SQA) requirements
 
-### Test plan
+### Test Plan
 
-<!-- TODO: The following Test Plan sections contain a project-specific description of testing for this project.
-- Testing Approach: A general overview of the plan for testing the entire system is given here. Included are how each major group of software features will be tested, major testing activities, techniques, and testing tools to be used.
-- Tests to be Performed: This describe a detailed explanation of the tests that have been developed for the system, including links to each of the tests and to the test results.
--->
+#### Scope of Testing
+The test plan covers both **unit tests** and **functional tests** for the backend API. Each API route is tested to ensure that it handles valid and invalid inputs correctly. Model-level validation is also performed to ensure the functions and data conform to the expected results.
+
+#### Testing Approach
+The system will undergo the following types of tests:
+
+- **Unit Tests**: Validate individual components, such as the `Account` model, by testing various input conditions, including edge cases like empty or invalid fields.
+- **Functional Tests**: Test the full behavior of the API routes, including creation, update, deletion, and retrieval of resources.
+
+#### Unit Tests
+
+| **Test Name**                        | **Description**                                                                 | **Expected Result**                           |
+|--------------------------------------|---------------------------------------------------------------------------------|----------------------------------------------|
+| `test_create_account`                | Validates the creation of a new account with valid fields.                      | Account created with valid fields.           |
+| `test_create_account_empty_name`     | Tests creation with an empty `name` field.                                      | `ValueError` is raised for an empty `name`.  |
+| `test_create_account_missing_country`| Tests creation with a missing `country` field.                                  | `ValueError` is raised for missing `country`.
+
+#### Functional Tests
+
+| **Test Name**                        | **Description**                                                                 | **Expected Result**                           |
+|--------------------------------------|---------------------------------------------------------------------------------|----------------------------------------------|
+| `test_get_accounts`                  | Tests fetching the list of accounts.                                            | Returns 200 and a list of accounts.          |
+| `test_create_account`                | Tests account creation via a POST request.                                      | Returns 200 and the newly created account.   |
+| `test_update_account`                | Tests updating an existing account via a PUT request.                           | Returns 200 and the updated account.         |
+| `test_delete_account`                | Tests deleting an account via a DELETE request.                                 | Returns 200 and removes the account.         |
+| `test_dummy_wrong_path`              | Tests an invalid API route.                                                     | Returns 404 for an invalid route.            |
+
+#### Test Data
+
+- **Valid Data**:
+  - `name`: `"John Doe"`
+  - `currency`: `"€"`
+  - `country`: `"Spain"`
+
+- **Invalid Data**:
+  - `name`: `""` (Empty name)
+  - `currency`: `"@"` (Invalid currency symbol)
+  - `country`: `None` (Missing country)
