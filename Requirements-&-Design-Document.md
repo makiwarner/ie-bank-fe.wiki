@@ -316,30 +316,90 @@ Azure Application Insights and Azure Monitor alerts will be configured to monito
 
 ### Use Case and Sequential model
 
-<!-- TODO: Add at least 3 use case and sequence diagram/s and explain each use case. This sample table can be useful to qualify each use case.
+Below are three use cases for the IE Bank system, including their corresponding sequence diagrams.
 
-| Use Case Name | Register User |
-| --- | --- |
-| Summary | In order to get personalized or restricted information, place orders or do other specialized transactions a new user must register a username and password.
-| Basic Flow |  <ol><li> The use case start when a user indicates that he wants to register.</li><li>The system requests a username and password.</li><li>The user enters a username and password.</li><li>The system checks that the username does not duplicate any existing registered usernames.</li><li>The system requests a name (*), street, city, state, zipcode(*), phone and email address. Items marked by (*) are required.</li><li>The user enters the information.</li><li>The system determines the user's location and access level and stores all user information.</li><li>The system executes use case Register Preferences.</li><li>The system starts a login session and displays a welcome message based on the user's preferences.</li></ol>
-| Alternative Flows | <ul><li>Step 4: If the username duplicates an existing username the system displays a message and the use case goes back to step 2.</li><li>Step 5: If the user does not enter a required field, a message is displayed and the use case repeats step 4.
-| Extension Points | Register Preferences
-| Preconditions | none |
-| Postconditions | The user can now obtain data and perform functions according to his registered access level.
-| Business Rules | <ul><li>A registered user's location is the SBE location nearest his zip code.</li><li>Access levels are</li><ul><li>0: A user can access only data classification 0</li><li>1: The user can access data classification <= 1</li><li>2: The user can access data classification <= 2</li></ul></li></ul><br/>The default access level is 0
+#### Use Case 1: Create Account
+| **Use Case Name** | Create Account |
+|-------------------|----------------|
+| **Summary**       | A user creates a new account. |
+| **Basic Flow**    | 
+|                   | 1. User clicks on "Create Account." |
+|                   | 2. System requests an account name, currency, and account country. |
+|                   | 3. User enters the information. |
+|                   | 4. System validates that the details follow the required format. |
+|                   | 5. The system creates the account with the provided details and generates a unique account number. |
+|                   | 6. The account is saved in the database. |
+|                   | 7. The system returns the account details, including account number and balance. |
+|                   | 8. System registers the user. |
+| **Alternative Flows** | 
+|                   | - If any required details are missing, the system displays an error message, and the user re-enters the information. |
+| **Extension Points** | None. |
+| **Preconditions** | The system is operational and connected to the database. |
+| **Postconditions** | A new account is created and stored in the database, with details like ID, name, account number, balance, and status returned. |
+| **Business Rules** | - The account must be associated with a valid currency. <br/> - The country must be a valid entry, as determined by system validation. |
+| **API Endpoint**  | `POST /accounts` |
 
-Reference links:
-- Visual paradigm: https://online.visual-paradigm.com/app/diagrams/
+**Sequence Diagram: Create Account**
+<img width="400" alt="Screenshot 2024-10-15 at 11 32 38 PM" src="https://github.com/user-attachments/assets/10ea2edf-db08-4c36-92f8-a0cb09ffbcb2">
 
--->
+
+---
+
+#### Use Case 2: Delete Account
+| **Use Case Name** | Delete Account |
+|-------------------|----------------|
+| **Summary**       | The user requests to delete an existing bank account. |
+| **Basic Flow**    | 
+|                   | 1. The user selects "Delete Account." |
+|                   | 2. The system prompts the user for the account ID. |
+|                   | 3. The user provides the account ID. |
+|                   | 4. The system locates the account and deletes it from the database. |
+|                   | 5. The system confirms the deletion of the account. |
+| **Alternative Flows** | 
+|                   | - If the account ID is invalid or not found, the system displays an error message, and the user re-enters the correct account ID. |
+| **Extension Points** | None. |
+| **Preconditions** | The account must exist, and the system must be operational. |
+| **Postconditions** | The account is permanently removed from the database. The system returns the deleted account details as confirmation. |
+| **Business Rules** | - The account must exist before it can be deleted. <br/> - Only active accounts can be deleted. |
+| **API Endpoint**  | `DELETE /accounts/{id}` |
+
+**Sequence Diagram: Delete Account**
+<img width="417" alt="Screenshot 2024-10-15 at 11 33 00 PM" src="https://github.com/user-attachments/assets/602791d3-552d-4dd3-a3fb-0308089e761c">
+
+
+---
+
+#### Use Case 3: Update Account
+| **Use Case Name** | Update Account |
+|-------------------|----------------|
+| **Summary**       | The user requests to update an existing bank account by modifying its name. |
+| **Basic Flow**    | 
+|                   | 1. The user selects "Update Account." |
+|                   | 2. The system requests the account ID and the new account name. |
+|                   | 3. The user provides the required details. |
+|                   | 4. The system validates the new details. |
+|                   | 5. The system updates the account information in the database. |
+|                   | 6. The system returns the updated account details, including ID, name, and account number. |
+| **Alternative Flows** | 
+|                   | - If required fields are missing or invalid, the system displays an error message, and the user re-enters the information. |
+| **Extension Points** | None. |
+| **Preconditions** | The account must exist in the system, and the database must be accessible. |
+| **Postconditions** | The account details are updated in the database, and the updated information is returned to the user. |
+| **Business Rules** | - The account must exist before it can be updated. <br/> - The new account details must be valid according to the system’s rules. |
+| **API Endpoint**  | `PUT /accounts/{id}` |
+
+**Sequence Diagram: Update Account**
+
+<img width="405" alt="Screenshot 2024-10-15 at 11 33 19 PM" src="https://github.com/user-attachments/assets/94526c0d-f4ec-495a-b8a0-084804862dbf">
 
 ### Entity relationship diagram
+<img width="296" alt="Screenshot 2024-10-15 at 11 33 39 PM" src="https://github.com/user-attachments/assets/0f15b393-a4f0-49f5-93a6-ef6e592c4027">
 
-<!-- TODO: Add an entity relationship diagram that represents the data model of the system. -->
+
 
 ### Data flow diagram
 
-<!-- TODO: Add a data flow diagram that represents the data flow of the system. -->
+<img width="660" alt="Screenshot 2024-10-15 at 11 33 55 PM" src="https://github.com/user-attachments/assets/cfeff072-520e-4dd2-a7a3-6a67618514b4">
 
 ## Design
 
