@@ -2,13 +2,16 @@
 
 ### General System Description
 
-Purpose:
+**Purpose**:
 The IE Bank Corp bank account management system upgrade is being developed to improve the functionality, usability, and overall performance of the current platform. The upgrade aims to address existing technical debt, add new features requested by business analysts, and ensure the system is ready for deployment into production after thorough testing. 
-Important Features and Capabilities:
+
+**Important Features and Capabilities**:
 A home page will be added with a button to access the Accounts page, and a "country" field will be added to the bank account creation form. The system will undergo thorough testing through unit and functional tests to ensure reliability. GitHub Flow will be implemented as the branching strategy to ensure effective development and deployment processes. The project includes setting up a User Acceptance Testing (UAT) environment that mirrors production, allowing for pre-release testing. The backend will handle business logic, while the frontend will provide a user-friendly interface. A PostgreSQL database will store account data, including the new "country" field. 
-End Goal:
+
+**End Goal**:
 The goal of the software upgrade is to enhance user experience by introducing a more user-friendly interface and to comply with updated business requirements, particularly regarding account country data. The system will also undergo testing in a UAT environment to identify and resolve issues before the production launch. Another goal is to address technical debt, ensuring future scalability and maintainability of the system.
-Decision to Develop This Software:
+
+**Decision to Develop This Software**:
 The decision to upgrade the existing system rather than replacing it was made to leverage the current infrastructure while meeting new business requirements. The addition of the "country" field and deployment to a UAT environment addresses functionality and compliance needs. Given the need for a secure, efficient, and scalable solution, this upgrade approach allows the system to meet immediate business objectives without requiring a complete overhaul.
 
 
