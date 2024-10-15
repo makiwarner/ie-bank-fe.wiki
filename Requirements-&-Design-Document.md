@@ -180,17 +180,43 @@ There should be a mockup for every different view in the application
 
 ### Environments design
 
-<!-- TODO: Describe the environments the proposed system requires: local development environment, cloud  development environment and user acceptance test environment.
+1. Local environment
 
-Describe the purpose of each environments and the components they are made of.
--->
+This is the initial environment where code is built, tested, and debugged. All changes are validated here before being pushed to shared environments. 
+
+- Components: 
+  - Source code (cloned from julioad09)
+  - Local PostgreSQL database (whose schema mirrors the production PostgreSQL DB)
+  - Vue.js frontend service run on local host
+  - Flask backend service run on local host
+  - Tools (Version control (Git) and IDE (VSCode)
+  - Unit testing framework (Pytest)
+
+2. Cloud development environment
+
+This environment simulates production, created to ensure feature validation before being given to users.
+
+- Components:
+  - Azure web app: The frontend and backend applications are hosted on Azure’s Web App service. This ensures that the system runs in a cloud environment similar to production.
+  - PostgreSQL Database (Cloud Instance): A PostgreSQL database hosted in Azure is connected to the backend, ensuring proper data handling and storage.
+  - CI/CD Pipeline: The system is continuously integrated and deployed using GitHub Actions. Artifacts are built and deployed automatically to this environment when changes are pushed to the dev branch.
+  - Node.js and Python Environments: Cloud services are configured to run the required versions of Node.js and Python for the frontend and backend, respectively.
+ 
+
+3. User acceptance test environment
+
+This is the final, production-like environment where final testing is done. In a realistic scenario, this occurs from both the developers and non developers. This environment is used to validate that the system meets the requirements and functions as expected in a real-world scenario before the changes are pushed to production.
+- Components:
+  - Azure Web App (UAT Instance): The UAT environment hosts a separate instance of the frontend and backend applications on Azure. This mirrors the production setup, allowing stakeholders to interact with the system in a live, yet isolated, environment.
+  - PostgreSQL Database (UAT Instance): A separate cloud PostgreSQL instance is connected to the UAT environment. This database contains a snapshot of production data (or sample data) to simulate real usage scenarios.
+  - CI/CD Pipeline (UAT): Changes that are merged into the main branch trigger the UAT deployment process via GitHub Actions. Artifacts are deployed to the UAT environment for final testing.
 
 ### Release strategy
 
 1. Branching Strategy Overview
 
 The project follows a Git Feature Workflow, designed to ensure code stability, organization, and ease of development.
-This branching strategy includes three primary branches: main, dev, and feature branches.
+This branching strategy includes three primary branches: main, dev, and UAT branch.
 
 2. Main Branch (main)
 
@@ -209,14 +235,10 @@ New features or bug fixes are first developed in feature branches.
 Once a feature is complete, it is merged into the dev branch.
 When all features for a release are stable, the dev branch is merged into main through a final pull request.
 
-4. Feature Branches (feature/*)
+4. UAT Branch (UAT)
 
-Purpose: Each feature or task is developed in its own feature branch, created off of the dev branch. These branches are temporary and only exist until the feature is complete.
-
-Naming Convention: Feature branches follow the pattern feature/<feature-name>. For example: feature/update-database-schema.
-Merge Process:
-Once the feature is complete and tested, the feature branch is merged into dev.
-Feature branches are deleted after they are merged.
+Purpose: After I have a functional dev environment, I will create this branch to implement everything in the UAT environment. 
+Once the UAT branch is complete and tested, the UAT branch is merged into main.
 
 5. Branch Protection Rules
 
