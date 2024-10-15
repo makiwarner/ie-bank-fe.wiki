@@ -2,53 +2,49 @@
 
 ### General System Description
 
-<!-- TODO: Provide a Product Description.
+Purpose:
+The IE Bank Corp bank account management system upgrade is being developed to improve the functionality, usability, and overall performance of the current platform. The upgrade aims to address existing technical debt, add new features requested by business analysts, and ensure the system is ready for deployment into production after thorough testing. 
+Important Features and Capabilities:
+A home page will be added with a button to access the Accounts page, and a "country" field will be added to the bank account creation form. The system will undergo thorough testing through unit and functional tests to ensure reliability. GitHub Flow will be implemented as the branching strategy to ensure effective development and deployment processes. The project includes setting up a User Acceptance Testing (UAT) environment that mirrors production, allowing for pre-release testing. The backend will handle business logic, while the frontend will provide a user-friendly interface. A PostgreSQL database will store account data, including the new "country" field. 
+End Goal:
+The goal of the software upgrade is to enhance user experience by introducing a more user-friendly interface and to comply with updated business requirements, particularly regarding account country data. The system will also undergo testing in a UAT environment to identify and resolve issues before the production launch. Another goal is to address technical debt, ensuring future scalability and maintainability of the system.
+Decision to Develop This Software:
+The decision to upgrade the existing system rather than replacing it was made to leverage the current infrastructure while meeting new business requirements. The addition of the "country" field and deployment to a UAT environment addresses functionality and compliance needs. Given the need for a secure, efficient, and scalable solution, this upgrade approach allows the system to meet immediate business objectives without requiring a complete overhaul.
 
-- Describe why the software (or upgrade) is being developed,  
-- List the most important features and capabilities,  
-- What is the software project intended to accomplish (objectives) 
-
-This section should also summarize the decision to develop software of a particular type. 
-For some software types, certain sections are not applicable
- -->
 
 ### System Context
 
-<!-- TODO: Describe the context where this software product will run. Does it require other software? Expected number of users? Any other context relevant for the document
- -->
+The IE Bank Corp account management system is a web-based application for managing customer bank accounts, hosted on Azure for scalability and reliability. It integrates with existing banking infrastructure and uses Azure App Services and PostgreSQL. The system will first be deployed in a User Acceptance Testing (UAT) environment to ensure stability before production release. 
+
+
+The system comprises three main components: the Frontend, Backend, and Database.
+
+- Frontend: Built with Vue.js, it provides the user interface and manages user interactions, displaying account data and handling account operations. It communicates with the backend via RESTful APIs, sending requests (GET, POST, PUT, DELETE) and processing JSON responses, which the frontend displays to the user. The frontend adapts to different environments (development, UAT, production).
+- Backend: Developed using Python and Flask, it handles the application's business logic, including account creation, deletion, updates, and retrieval. It processes API requests from the frontend and interacts with the PostgreSQL database (or SQLite for local development). 
+- Database: A PostgreSQL database stores user account information (e.g., ID, name, account number, balance, currency, status, created_at, country) in a relational format, ensuring data consistency and durability.
+
+**Dependencies**:
+- Cloud Platform: Hosted on Azure using App Services and PostgreSQL.
+- Database: Manages account data, including the new "country" field.
+- Frameworks: Frontend and backend interact through RESTful APIs, with Flask backend logic.
+- Testing: Uses pytest for unit and functional testing.
+**Expected Number of Users**: initial estimate of 50-200 concurrent users.
 
 ### Assumptions
 
-<!-- TODO: Provide a list of assumptions that are made in the design of the software.
-
-Assumptions are statements about future situations, beyond the control of the project, 
-whose outcome influence the success of a project. Identify basic assumptions upon which 
-the specific software requirements depend such that if the assumptions change, the 
-requirements also change.
-
-Assumptions include:  
-- Availability of a hardware / software platform  
-- Developments in technology  
-- Availability of personnel 
-- Availability of specific equipment
- -->
+1. Availability of Cloud Platform: Microsoft Azure will remain available and stable throughout the development, testing, and deployment phases.
+2. Technological Compatibility: The current frontend and backend frameworks (Flask and Node.js) will continue to have successful build and deployment, ensuring smooth integration with Azure services.
+3. Availability of Testing Tools: Tools for unit testing and functional testing (Pytest) will be available and properly configured throughout development.
+4. No Major Changes in Business Processes: The current version of the bank account management system (deployed in UAT) is fully functional and available for development and testing.
+Competent development team: The development team will have access to Github and use proper branching and merging approach before deploying to the UAT environment.
 
 ### Constraints
 
-<!-- TODO: Provide a list of constraints that are imposed on the design of the software.
+1. Schedule: The project must meet a strict timeline, scheduled for delivery on October 15.
+2. Budget: The project has a limited budget, restricting the use of additional tools and advanced cloud services beyond the essentials provided by Microsoft Azure. The resources deployed in the Dev environment will be removed daily for financial saving.
+3. Preferred Software Programming Languages: for backend Python, for frontend components are created with Vue.js, but other files are coded in Python as well. 
+4. Required Development Tools: The project is constrained to using specific development tools, including GitHub for version control, PostgreSQL for the database, Pytest for testing, and Azure for cloud deployment.
 
-Constraints are conditions outside the control of the project that limit the design 
-alternatives. Describe any high level items that limit the developer's options for designing 
-the software such as: 
-- Standards (including hardware and software) Imposed on the Solution  
-- Schedule  
-- Budget  
-- Preferred Software Programming Language(s)  
-- Required Development Tools  
-- Handling of Security Requirements (if any)  
-- Potential Risks 
-- Policy and Regulation
- -->
 
 ## Software Requirements
 ### Functional requirements
