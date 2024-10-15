@@ -286,8 +286,6 @@ Azure Application Insights and Azure Monitor alerts will be configured to monito
 
 #### System maintenance and support
 
-### System Maintenance and Support
-
 1. Regular Software Updates
    - The system schedules regular software updates to apply security patches and performance improvements, minimizing disruptions for users.
    - Maintenance and Support Controls: Schedule updates during off-peak hours, such as weekends or early mornings, to ensure minimal user impact.
