@@ -52,80 +52,269 @@ Competent development team: The development team will have access to Github and 
 ## Software Requirements
 ### Functional requirements
 
-<!-- TODO: describe 20 functional requirements. These requirements should describe high-level business functions performed by the system. Each requirement should be uniquely numbered and identified for traceability.  
-- Describe engineering algorithms and business rules to be used in general terms  
-- Describe sources of inputs (manual data entry, read files, etc.) 
-- Describe the range of validity of input and validation  
-- Describe any processing requirements: such as validity checks, sequence of operations, error handling, or responses to abnormal situations and degraded operations  
-- Describe the outputs required: such as report formats, plotting, etc. 
-- Requirements Traceability Matrix: A Requirements Traceability Matrix (RTM) helps track the requirements and features of the software throughout the software process.
--->
+1. Account Creation
+The system must allow creating new accounts via the /accounts (POST) endpoint, requiring input such as name, currency, and country.
+The system validates inputs (e.g., name is a non-null string up to 32 characters, currency is '€' or '$', country is a non-null string).
+It generates a 20-character unique account number, sets the balance to 0.0, and defaults the status to "Active."
+Response: JSON object with account details and a 201 HTTP status code.
+2. Account Retrieval
+The system must provide functionality to retrieve account details using the /accounts (GET) endpoint.
+It can return all accounts or a specific account using /accounts/{id}.
+Validation ensures that the provided ID is an integer.
+Output: JSON object containing account details or an error if the account does not exist.
+3. Account Update
+The system allows updating account details through the /accounts/{id} (PUT) endpoint.
+The ID is validated as an integer, and the name is checked as a non-null string up to 32 characters.
+If the account exists, the specified fields are updated; otherwise, an error message is returned.
+Output: Confirmation message upon successful update.
+4. Account Deletion
+The system supports deleting accounts through the /accounts/{id} (DELETE) endpoint.
+It validates the ID as an integer and verifies if the account exists.
+If found, the account is deleted, and a success message is returned; otherwise, an error response is provided.
+5. Account Validation
+The system ensures that the account ID is an integer, the name is a non-null string of up to 32 characters, and the account number is a unique 20-character string.
+Validation occurs during account creation and update.
+Output: Error messages are provided for any validation failures.
+6. Balance Constraints
+The system enforces that the balance is a non-null, non-negative floating-point number, initialized to 0.0 during account creation.
+Input values outside this range result in an error response.
+Output: Updated balance details if the operation is successful.
+7. Account Status Management
+The system manages account status through a "status" field (e.g., "Active," "Closed").
+Status changes follow predefined business rules.
+Output: Updated status is reflected in subsequent API responses.
+8. Timestamp Management
+The system automatically records a timestamp (created_at) for each new account, reflecting the creation time in UTC.
+The timestamp cannot be modified after creation.
+Output: The timestamp is included in all account details responses.
+9. Frontend and Backend Interaction
+The system enables the frontend to interact with the backend through RESTful API calls.
+The frontend sends HTTP requests to backend endpoints, which process the requests and return JSON data.
+Output: JSON responses from backend API endpoints, handled and displayed by the frontend.
+10. Display Accounts Table
+The system displays account information (e.g., balance, status, account number) in a tabular format on the frontend.
+The frontend retrieves data via API calls and renders it in a table view.
+Output: Real-time account data displayed in a structured format.
+11. Account Actions on Frontend
+The frontend allows users to create, update, and delete accounts through forms and action buttons.
+User interactions trigger corresponding backend API calls.
+Output: Updated account data is displayed, along with confirmation or error messages.
+12. Frontend Input Validation
+The frontend validates user inputs before sending requests to the backend, ensuring required fields like name and country are non-null.
+If validation fails, the system displays appropriate error messages.
+Output: Only validated data is submitted for further processing.
+13. Homepage Navigation
+The frontend provides navigation from the homepage to the accounts page, allowing users to access account management features.
+A button on the homepage redirects users to the accounts page.
+Output: Seamless page transitions within the web application.
+14. Testing (Unit and Functional)
+The system supports unit and functional testing locally using testing frameworks like pytest.
+Unit tests verify individual account functions, while functional tests ensure end-to-end account operations work as intended.
+Output: Test results, identifying any issues in code functionality.
+15. Automated Testing and Building
+The system automatically tests and builds both the backend and frontend before deployment.
+If tests fail or the build encounters errors, deployment is halted.
+Output: Detailed logs for debugging failed tests or build errors.
+16. Environment-Specific Configurations
+The system manages configurations for different environments (development, UAT, production) using .env files.
+Configurations include API URLs, database credentials, and debugging settings.
+Output: The appropriate environment settings are loaded during initialization.
+17. Deployment via GitHub Actions
+The system uses GitHub Actions for continuous integration and deployment (CI/CD).
+It defines workflows for development and UAT environments, triggering deployments based on branch rules.
+Output: Automated deployment logs for tracking deployment activities.
+18. Separate Databases for Environments
+The system uses separate databases for development, UAT, and production environments.
+Configuration settings ensure each environment accesses its own database.
+Output: Data isolation, preventing cross-environment interference.
+API URL Switching
+19. The frontend automatically switches API URLs based on the environment.
+Development environments use local APIs, while UAT and production use cloud-hosted APIs.
+Output: API requests are directed to the appropriate server without manual adjustments.
+20. Branch Protection
+The main branch requires all changes to be merged through a pull request, following branch protection rules.
+This ensures that code is reviewed and tested before integration.
+Output: Enhanced code quality and stability in the production environment.
+
+## Requirements Traceability Matrix (RTM)
+
+| **Requirement ID** | **Functional Requirement** | **Design Specification** | **Development Task** | **Test Case** |
+|--------------------|----------------------------|--------------------------|---------------------|---------------|
+| 1                  | Account Creation           | API design for `/accounts` endpoint | Develop POST method for account creation | TC-001: Verify account creation with valid data |
+| 2                  | Account Retrieval          | API design for `/accounts` and `/accounts/{id}` endpoints | Develop GET method for account retrieval | TC-002: Verify retrieval of all accounts |
+| 3                  | Account Update             | API design for `/accounts/{id}` endpoint | Develop PUT method for account updates | TC-003: Verify updating account details |
+| 4                  | Account Deletion           | API design for `/accounts/{id}` endpoint | Develop DELETE method for account deletion | TC-004: Verify deletion of account |
+| 5                  | Account Validation         | Input validation rules for account creation/update | Implement validation logic | TC-005: Verify input validation errors |
+| 6                  | Balance Constraints        | Business rules for balance management | Implement balance logic | TC-006: Verify balance constraints |
+| 7                  | Account Status Management  | Status management logic | Implement status change functionality | TC-007: Verify status updates |
+| 8                  | Timestamp Management       | Auto-generation of `created_at` timestamp | Implement timestamp logic | TC-008: Verify creation timestamp |
+| 9                  | Frontend-Backend Interaction | API interaction methods | Integrate frontend with API | TC-009: Verify frontend communication with API |
+| 10                 | Display Accounts Table     | Table view design in AppAccounts.vue | Develop account display logic | TC-010: Verify account data rendering in table |
+| 11                 | Account Actions on Frontend | User interface for create, update, delete actions | Develop UI components | TC-011: Verify UI interactions for account actions |
+| 12                 | Frontend Input Validation  | Input validation methods in forms | Implement form validation | TC-012: Verify frontend validation error messages |
+| 13                 | Homepage Navigation        | Navigation flow design | Develop navigation logic | TC-013: Verify navigation to accounts page |
+| 14                 | Testing (Unit and Functional) | Test strategy document | Write unit and functional tests | TC-014: Verify all unit tests pass |
+| 15                 | Automated Testing and Building | CI/CD pipeline configuration | Setup GitHub Actions for testing | TC-015: Verify automated tests before deployment |
+| 16                 | Environment Configurations | `.env` file structure | Develop environment-specific config handling | TC-016: Verify correct environment configurations |
+| 17                 | Deployment via GitHub Actions | CI/CD workflow design | Implement GitHub Actions workflows | TC-017: Verify successful deployment to UAT |
+| 18                 | Separate Databases         | Database configuration for each environment | Setup database connections | TC-018: Verify data isolation between environments |
+| 19                 | API URL Switching          | URL switching logic based on environment | Implement API URL management | TC-019: Verify correct API URL usage |
+| 20                 | Branch Protection          | Branch protection rules | Configure GitHub branch protection | TC-020: Verify enforcement of branch protection |
+
 
 ### Non-functional requirements
 
 #### Security
 
-<!-- TODO: describe 5 non functional requirements for application system security controls applied for each environment;
+1. Enforce HTTPS for Secure Communication
+Azure App Service is configured to enforce HTTPS, ensuring data encryption during transmission and disabling insecure HTTP connections across all environments.
 
-Reference links:
-- Azure App Service: https://learn.microsoft.com/en-us/azure/app-service/overview-security
-- Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-security
--->
+2. Database Access Control with Firewall Rules
+Azure Database for PostgreSQL is secured with firewall rules to restrict access to specific IP addresses, preventing unauthorized network access.
+
+3. Role-Based Access Control (RBAC)
+RBAC is used to manage permissions for Azure resources, allowing only authorized users to access and perform specific actions.
+
+4. Secure Secrets Management with Azure Environment Variables
+Sensitive data like database connection strings and API keys are stored using Azure Environment Variables and GitHub Secrets, securely passed to each environment during deployment.
+
+5. Application Insights for Security Monitoring
+Application Insights monitors the production environment, providing real-time logging and alerts to detect and address security incidents promptly.
 
 #### Availability and reliability
 
-<!-- TODO: describe 5 non functional requirements for system availability, which is the time when the application must be available for use and times that are most acceptable for maintenance; and for system reliability, which is the probability that the system will operate without failure over a specified time period. Reliability aims to minimize system failures and downtime, while availability aims to maximize operational time.
+1. Uptime Requirement
+The system must ensure an uptime of 99.9% or higher in the production environment, maximizing application availability and building customer trust.
 
-Reference links:
-- Service Level Agreements (SLA) for Azure Services: https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services?lang=1
-- Product availability: https://azure.microsoft.com/en-us/explore/global-infrastructure/products-by-region/
-- Azure reliability documentation: https://learn.microsoft.com/en-us/azure/reliability/overview
-- Reliability guides by service: https://learn.microsoft.com/en-us/azure/reliability/overview-reliability-guidance
-- Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
-- PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
+2. Automatic Failover Mechanism
+The system must implement an automatic failover mechanism using Azure Availability Zones, ensuring that if a service or server instance fails, another instance takes over immediately without impacting availability, especially for databases and web services.
 
--->
+3. Auto-Scaling Capability
+The system must automatically scale up or down based on traffic load using Azure App Services auto-scaling rules, preventing resource exhaustion and ensuring continuous availability during high-traffic periods.
+
+4. Separate Environments for Testing
+The system must maintain distinct environments for development, UAT, and production to ensure reliability by thoroughly testing changes in environments similar to production before release, reducing the risk of downtime from untested changes.
+
+5. Continuous Monitoring and Testing
+Azure Application Insights and Azure Monitor alerts will be configured to monitor the health of Azure App Services and PostgreSQL databases. Additionally, frequent testing will occur to ensure the front and back end is running smoothly. 
 
 #### Recoverability
 
-<!-- TODO: describe 5 non functional requirements for system recoverability, which is the ability to restore the system to a specified operational level after a disaster or other failure. Recoverability aims to minimize the time and data lost during a system failure.
+1. Recovery Time Objective 
+- The system must be recoverable within a maximum of 1 hour after a failure or disaster, minimizing downtime.
+- Recoverability Controls: Use Azure Traffic Manager to redirect traffic to a healthy region and set up automated scaling to ensure quick recovery.
 
-Reference links:
-- Disaster recovery overview: https://learn.microsoft.com/en-us/azure/reliability/disaster-recovery-overview
-- Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
-- PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
--->
+2. Recovery Point Objective
+- The system must ensure that no more than 5 minutes of data is lost during a failure.
+
+3. Automated Backups and Retention
+-The system must create backups of critical application and database data every 15 minutes to minimize data loss.
+-Recoverability Controls: Schedule automated backups of Azure App Service configurations and database snapshots with a 30-day retention policy.
+
+4. Automated Failover and Redundancy
+-The system must automatically fail over to a secondary region if the primary region fails, reducing the need for manual intervention.
+-Recoverability Controls: Use geo-replication for Azure Database for PostgreSQL and set up redundant Azure App Service instances across multiple regions.
+
+5. Regular Disaster Recovery Testing
+- The system must conduct disaster recovery drills every 6 months to ensure the effectiveness of recovery procedures.
 
 #### Business Continuity
 
-<!-- TODO: describe 5 non functional requirements for business continuity, which is the ability of an organization to maintain essential functions during, as well as after, a disaster has occurred. Business continuity aims to minimize the impact of a disaster on the organization.
+1. Essential Service Continuity
+   - The system must ensure that critical functions, such as access to customer accounts and transaction processing, remain operational during a disaster.
+   - Business Continuity Controls: Host essential services across multiple regions using Azure App Service and configure PostgreSQL to switch to a backup region automatically.
+   - Continuity Metric: Critical services must experience no more than 5 minutes of downtime during a disaster.
 
-Reference links:
-- Business Continuity Management Program: https://learn.microsoft.com/en-us/azure/reliability/business-continuity-management-program
--->
+2. Data Redundancy
+   - The system must maintain copies of account data across multiple geographically distributed datacenters to prevent data loss.
+   - Business Continuity Controls: Use geo-replication for Azure Database for PostgreSQL and store backups in geographically redundant storage (GRS).
+   - Continuity Metric: Ensure that backup data is accessible in case of a regional failure with no more than 5 minutes of data loss.
+
+3. Redundant Systems
+   - The system must use redundant systems, including load balancers and failover servers, to reroute traffic automatically to functional components during a failure.
+   - Business Continuity Controls: Implement load balancers and set up failover mechanisms using Azure Traffic Manager.
+   - Continuity Metric: Failover should occur within 2 minutes, ensuring minimal disruption to users.
+
+4. Disaster Recovery Drills
+   - The organization must conduct disaster recovery drills every 6 months to ensure personnel are prepared and the recovery plan is effective.
+   - Business Continuity Controls: Simulate failover scenarios for both Azure App Services and PostgreSQL, validating recovery processes against recovery time objectives.
+   - Continuity Metric: Recovery procedures must meet the defined RTO of 1 hour during testing.
+
+5. Clear Communication Plan
+   - A communication plan must be in place to inform users of service status during a disaster, including ongoing issues and expected recovery times.
+   - Business Continuity Controls: Use automated messaging systems integrated with Azure Monitor to notify users of service disruptions.
+   - Continuity Metric: Users must be informed of service status within 10 minutes of any significant issue.
+
 
 #### Cost management
 
-<!-- TODO: describe 5 non functional requirements for cost management, which is the process of planning and controlling the budget of a project or business. Cost management aims to minimize the cost of the project or business.
+### Cost Management
 
-Reference links:
-- Gets started: Manage cloud costs: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/get-started/manage-costs
-- Azure App Service: https://azure.microsoft.com/en-us/pricing/details/app-service/linux
-- PostgreSQL: https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/
--->
+1. Resource Auto-Scaling and Cost Optimization
+   - Description: The system automatically scales resources up or down based on real-time demand to avoid over-provisioning and reduce costs.
+   - Cost Management Controls:
+     - Azure App Service Plan for Linux (B1): Enable auto-scaling rules that increase or decrease instances based on CPU and memory usage to ensure resources are optimized during peak and low-demand periods.
+     - Azure PostgreSQL Flexible Server: Configure auto-scaling for database storage and compute to adapt to varying workloads, minimizing resource waste.
+   - Cost Metric: Achieve a 20% reduction in costs by ensuring that instances and database resources are only allocated as needed, preventing overuse during low-traffic periods.
+
+2. Cost Monitoring and Alerts
+   - Description: The system continuously monitors resource consumption and provide alerts when spending exceeds predefined thresholds, ensuring cost control.
+   - Cost Management Controls:
+     - Azure Cost Management and Billing: Implement cost monitoring for all environments (development, UAT, production) with alerts set at 80% and 100% of the monthly budget to prevent overspending.
+     - Monthly Budget Planning: Set budget limits for Azure App Service and PostgreSQL based on historical data and expected usage, adjusting as necessary each quarter.
+   - Cost Metric: Send alerts to the finance team when monthly spending reaches 80% of the allocated budget, allowing for proactive adjustments.
+
+3. Reserved Instance Utilization
+   - Description: The system leverages Azure Reserved Instances to reduce costs for predictable workloads in the production environment.
+   - Cost Management Controls:
+     - Azure App Service: Purchase 1-year or 3-year reserved instances for the production App Service Plan, reducing hourly costs by up to 30%.
+     - Azure Database for PostgreSQL: Utilize reserved pricing for compute and storage resources, locking in lower rates for long-term database needs.
+   - Cost Metric: Reduce production costs by up to 30% by shifting workloads with stable usage patterns to reserved instance plans.
+
+4. Optimize Storage and Data Retention Policies
+   - Description: The system reduces storage costs by implementing efficient data retention policies and utilizing lower-cost storage tiers for less critical data.
+   - Cost Management Controls:
+     - Azure Blob Storage: Move infrequently accessed logs and backups to the "Cool" or "Archive" storage tiers, significantly reducing storage costs.
+     - Azure Database for PostgreSQL: Implement automatic archiving of older transaction data and logs, retaining only necessary data in active storage to minimize costs.
+   - Cost Metric: Reduce overall storage costs by 25% through targeted data archiving and tiered storage strategies.
+
+5. Cost Reporting and Forecasting
+   - Description: The system generates detailed cost reports and forecasts to provide insights into current spending and predict future expenses.
+   - Cost Management Controls:
+     - Azure Cost Management: Set up monthly and quarterly cost reports broken down by services (App Service, PostgreSQL, Storage) to identify high-cost areas.
+     - Forecasting Models: Use historical usage data to forecast monthly and yearly costs, allowing the team to adjust resource allocation and budget plans.
+   - Cost Metric: Maintain forecast accuracy within 95%, enabling the team to plan budgets more effectively and minimize unexpected cost increases.
+
 
 #### System maintenance and support
 
-<!-- TODO: describe 5 non functional requirements for system maintenance and support, which is the process of maintaining and supporting the system for end users in production. System maintenance and support aims to minimize the time and effort required to maintain and support the system.
+### System Maintenance and Support
 
-Reference links:
-- Azure Monitor overview: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
-- Azure Application Insights overview: https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview
-- Overview of Log Analytics in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview
-- Apply design principles and advanced operations: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/design-principles
-- Workload operations in cloud management: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/considerations/workload
+1. Regular Software Updates
+   - The system schedules regular software updates to apply security patches and performance improvements, minimizing disruptions for users.
+   - Maintenance and Support Controls: Schedule updates during off-peak hours, such as weekends or early mornings, to ensure minimal user impact.
+   - Maintenance Metric: Ensure all updates are completed within a 2-hour window with no more than 1% of updates requiring manual intervention.
 
--->
+2. Monitoring System
+   - The system tracks performance metrics, error logs, and overall system health, enabling quick detection and resolution of issues.
+   - Maintenance and Support Controls: Use Azure Monitor and Application Insights to track metrics like response times, error rates, and resource utilization.
+   - Maintenance Metric: Detect and alert on any critical issues within 2 minutes, ensuring prompt resolution to maintain uptime.
+
+3. User Support
+   - The system provides a dedicated help desk or support ticketing system to address customer inquiries and technical problems promptly.
+   - Maintenance and Support Controls: Implement a support ticket system with tiered support levels to ensure that issues are resolved based on priority.
+   - Maintenance Metric: Achieve a response time of 15 minutes for critical support requests and resolve 90% of all Level 1 issues on the first contact.
+
+4. Documentation
+   - The system maintains and regularly updates documentation for system architecture, APIs, and user procedures to assist developers and users.
+   - Maintenance and Support Controls: Store documentation in a centralized, easily accessible repository and update it with every software release.
+   - Maintenance Metric: Ensure documentation is updated within 48 hours of a change, providing accurate guidance for users and support staff.
+
+5. Disaster Recovery Plan
+   - The system includes a disaster recovery and incident response plan to restore services and maintain data integrity during unexpected outages or failures.
+   - Maintenance and Support Controls: Implement automatic backups for databases and application data, and conduct regular disaster recovery drills to test the plan's effectiveness.
+   - Maintenance Metric: Achieve a recovery time objective (RTO) of 1 hour and a recovery point objective (RPO) of 5 minutes for critical services.
+
 
 ## Software modelling
 
