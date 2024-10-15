@@ -248,8 +248,6 @@ Azure Application Insights and Azure Monitor alerts will be configured to monito
 
 #### Cost management
 
-### Cost Management
-
 1. Resource Auto-Scaling and Cost Optimization
    - Description: The system automatically scales resources up or down based on real-time demand to avoid over-provisioning and reduce costs.
    - Cost Management Controls:
