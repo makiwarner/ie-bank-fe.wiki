@@ -349,12 +349,58 @@ Reference links:
 
 <img width="791" alt="Screenshot 2024-10-15 at 10 45 49 PM" src="https://github.com/user-attachments/assets/d2072638-0a8d-4c49-823c-cdef76f92cdf">
 
+### Architecture Overview
+
+This diagram outlines the architecture of the IE Bank application across both development (DEV) and User Acceptance Testing (UAT) environments, utilizing GitHub, Azure resources, and identity management components. Below is a description of each component:
+
+#### 1. GitHub (IE-BCSAI-2024)
+   - Contains three repositories: 
+     - `ie-bank-fe` (frontend), `ie-bank-be` (backend), and `ie-bank-infra` (infrastructure).
+     - Each repository uses **secrets** named `AZURE_CREDENTIALS` to securely store and access the credentials required to interact with Azure services.
+
+#### 2. Resource Groups (IEBANK-DEV & IEBANK-UAT)
+   - Each environment (DEV and UAT) has a corresponding **resource group** in the Azure subscription `Azure Simple IE Instituto de Empresa, S.L.`. 
+   - Resource groups contain all the resources required for each environment.
+
+#### 3. App Service Plans (`makiwarner-asp-dev` & `makiwarner-asp-uat`)
+   - App Service Plans define the compute resources for the **App Services** (frontend and backend) in each environment.
+   - DEV environment includes `makiwarner-fe-dev` and `makiwarner-be-dev` for the frontend and backend services.
+   - UAT environment includes `makiwarner-fe-uat` and `makiwarner-be-uat` for the frontend and backend services.
+
+#### 4. PostgreSQL Flexible Server
+   - Each environment has its own **PostgreSQL database**:
+     - `makiwarner-dbsrv-dev` for DEV, containing the database `makiwarner-fe-dev`.
+     - `makiwarner-dbsrv-uat` for UAT, containing the database `makiwarner-fe-uat`.
+   - These databases store account and application data, with flexibility for scaling and performance adjustments.
+
+#### 5. Azure Identity Management (Entra ID Tenant)
+   - Managed within the **IE Instituto de Empresa, S.L.** tenant.
+   - Users and service principals are assigned specific roles:
+     - **Service Principal (`BCSAI-DEVOPS-STUDENTS-B-DEV`)**: Manages access to resources for automation and integration tasks.
+     - **Group (`BCSAI-DEVOPS-STUDENTS-B-DEV`)**: Provides access management for users working with the development and UAT environments.
+  
+
+#### 6. Secrets and Access Control
+   - **Secrets** stored in GitHub repositories (`AZURE_CREDENTIALS`) are used to authenticate and access Azure resources securely during deployments and updates.
+   - The **Service Principal** and **Group** facilitate secure communication and operations between GitHub actions and Azure, automating deployment and resource management.
+
+This setup ensures that the development and UAT environments are isolated, while enabling efficient deployment, monitoring, and access control using Azure’s cloud services and GitHub for version control and automation.
+
+
 
 ### GUI mockups
-<!-- TODO: Provide sketches of how the User Interface would be structured, along with any styling details(fonts, color palette, etc).
 
-There should be a mockup for every different view in the application
--->
+User Interface Structure: 
+
+<img width="782" alt="Screenshot 2024-10-15 at 10 52 54 PM" src="https://github.com/user-attachments/assets/ec1abdf6-40b3-474c-a991-f03fc9adad70">
+
+Upon entering the application, users will be greeted with a "Welcome" page with an inviting green button that states "Go to accounts page." Upon clicking the button, they are redirected to the Accounts page where they have another inviting button to "Create Account."
+
+<img width="784" alt="Screenshot 2024-10-15 at 10 54 55 PM" src="https://github.com/user-attachments/assets/3e65f63e-ab04-4926-a5f3-b5569aef1b3b">
+
+When they click this, they are prompted with an input space to enter "Account Name," "Currency," and the new addition, "country."
+
+
 
 ### Environments design
 
